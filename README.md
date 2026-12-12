@@ -58,6 +58,14 @@ Symlink every skill into your user-level skills directory so they work from any 
 | [`ge-license-manager`](skills/ge-license-manager/SKILL.md) | Read + write (`--dry-run` gate) | List, assign, remove, distribute, and reclaim Gemini Enterprise user and billing-account licenses without local `env.sh` files. | `roles/discoveryengine.admin` / billing license admin |
 | [`ge-list-agents`](skills/ge-list-agents/SKILL.md) | Read-only | List Gemini Enterprise no-code, low-code, workflow, and Agent Designer agents across regions and resolve Cloud Identity or WIF creators from clustered Admin Activity audit log windows. | `roles/discoveryengine.viewer`, `roles/logging.viewer` |
 
+## Stateful Operator Packs
+
+Stateful packs manage Terraform state, local configuration (`terraform.tfvars`), and sample infrastructure. Open them directly as a workspace in Antigravity (`agy`), Jetski, or Claude Code rather than installing their skills globally via `./install.sh`.
+
+| Pack | Scope | Purpose |
+|---|---|---|
+| [`agent_governance_starter_pack`](https://github.com/tohweizhong/agentic-demos/tree/main/agent_governance_starter_pack) | Workspace-scoped (`AGENTS.md`, `agy_guard.sh`, 11 `geap-*` skills) | Progressive GEAP governance tiers (`T1` to `T5`: Agent Identity, Agent Registry, Egress Gateway + IAP Policy V2, Model Armor, and Ingress Gateway) operated tier-by-tier through `agy` or Claude Code. |
+
 ## Run Tests
 
 ```bash
