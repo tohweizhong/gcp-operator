@@ -13,6 +13,7 @@ venv/
 # Local configs and credentials
 .env
 .env.local
+env.sh
 config.json
 !config.example.json
 !.env.example
@@ -28,7 +29,7 @@ scratch/
 tmp/
 
 # IDE, OS, and tooling directories
-.agents/
+.agents/logs/
 .gemini/
 .DS_Store
 .idea/

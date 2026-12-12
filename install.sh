@@ -4,24 +4,34 @@ set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TARGET_DIR=""
+HARNESS="auto"
 DRY_RUN=0
 
 usage() {
   cat <<'EOF'
-Usage: ./install.sh [--target DIR] [--dry-run]
+Usage: ./install.sh [--harness auto|agy|jetski|gemini|claude] [--target DIR] [--dry-run]
 
 Symlinks every skill under skills/ into an agent harness skills directory.
 
 Options:
-  --target DIR   Target skills directory (for example ~/.gemini/skills or ~/.claude/skills).
-                 If omitted, detects ~/.gemini/config/skills, ~/.gemini/skills, or ~/.claude/skills.
-  --dry-run      Print planned symlink operations without making changes.
-  -h, --help     Show this help message.
+  --harness NAME  Target harness preset:
+                    agy     -> ~/.gemini/antigravity/skills
+                    jetski  -> ~/.gemini/config/skills
+                    gemini  -> ~/.gemini/skills
+                    claude  -> ~/.claude/skills
+                    auto    -> detect existing directory (default)
+  --target DIR    Explicit target skills directory (overrides --harness).
+  --dry-run       Print planned symlink operations without making changes.
+  -h, --help      Show this help message.
 EOF
 }
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
+    --harness)
+      HARNESS="${2:-}"
+      shift 2
+      ;;
     --target)
       TARGET_DIR="${2:-}"
       shift 2
@@ -43,15 +53,38 @@ while [[ $# -gt 0 ]]; do
 done
 
 if [[ -z "${TARGET_DIR}" ]]; then
-  if [[ -d "${HOME}/.gemini/config/skills" ]]; then
-    TARGET_DIR="${HOME}/.gemini/config/skills"
-  elif [[ -d "${HOME}/.gemini/skills" ]]; then
-    TARGET_DIR="${HOME}/.gemini/skills"
-  elif [[ -d "${HOME}/.claude/skills" ]]; then
-    TARGET_DIR="${HOME}/.claude/skills"
-  else
-    TARGET_DIR="${HOME}/.gemini/skills"
-  fi
+  case "${HARNESS}" in
+    agy|antigravity)
+      TARGET_DIR="${HOME}/.gemini/antigravity/skills"
+      ;;
+    jetski)
+      TARGET_DIR="${HOME}/.gemini/config/skills"
+      ;;
+    gemini)
+      TARGET_DIR="${HOME}/.gemini/skills"
+      ;;
+    claude)
+      TARGET_DIR="${HOME}/.claude/skills"
+      ;;
+    auto)
+      if [[ -d "${HOME}/.gemini/config/skills" ]]; then
+        TARGET_DIR="${HOME}/.gemini/config/skills"
+      elif [[ -d "${HOME}/.gemini/antigravity/skills" ]]; then
+        TARGET_DIR="${HOME}/.gemini/antigravity/skills"
+      elif [[ -d "${HOME}/.gemini/skills" ]]; then
+        TARGET_DIR="${HOME}/.gemini/skills"
+      elif [[ -d "${HOME}/.claude/skills" ]]; then
+        TARGET_DIR="${HOME}/.claude/skills"
+      else
+        TARGET_DIR="${HOME}/.gemini/antigravity/skills"
+      fi
+      ;;
+    *)
+      echo "Unknown harness: ${HARNESS}" >&2
+      usage >&2
+      exit 1
+      ;;
+  esac
 fi
 
 if [[ "${DRY_RUN}" -eq 0 ]]; then
