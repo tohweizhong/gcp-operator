@@ -56,6 +56,7 @@ Symlink every skill into your user-level skills directory so they work from any 
 | [`ge-wif-scim-check`](skills/ge-wif-scim-check/SKILL.md) | Read-only | Audit Workforce Identity Federation pools, providers, SCIM tenants, and `google.subject` `lowerAscii()` case sensitivity. | `roles/iam.workforcePoolAdmin` (org) |
 | [`ge-quota-monitor`](skills/ge-quota-monitor/SKILL.md) | Read-only | Check Gemini Enterprise and Antigravity weekly pooled Weighted Token Unit (WTU) quota usage and reset windows from Cloud Monitoring. | `roles/monitoring.viewer` |
 | [`ge-license-manager`](skills/ge-license-manager/SKILL.md) | Read + write (`--dry-run` gate) | List, assign, remove, distribute, and reclaim Gemini Enterprise user and billing-account licenses without local `env.sh` files. | `roles/discoveryengine.admin` / billing license admin |
+| [`ge-list-agents`](skills/ge-list-agents/SKILL.md) | Read-only | List Gemini Enterprise no-code, low-code, workflow, and Agent Designer agents across regions and resolve Cloud Identity or WIF creators from clustered Admin Activity audit log windows. | `roles/discoveryengine.viewer`, `roles/logging.viewer` |
 
 ## Run Tests
 
