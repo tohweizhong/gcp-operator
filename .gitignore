@@ -1,0 +1,35 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Compiled binaries
+*.exe
+*.test
+*.out
+
+# Local configs and credentials
+.env
+.env.local
+config.json
+!config.example.json
+!.env.example
+*.pem
+*.key
+*.p12
+*credentials*.json
+*service-account*.json
+
+# Runtime test outputs and scratch files
+*.report
+scratch/
+tmp/
+
+# IDE, OS, and tooling directories
+.agents/
+.gemini/
+.DS_Store
+.idea/
+.vscode/
